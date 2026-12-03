@@ -13,7 +13,18 @@ export const APPS = {
     usOnly: true,
   },
   joinsplitpdf: { id: "6821798461" },
-  scanvela: { id: "6835025776" },
+  scanvela: {
+    id: "6835025776",
+    us: "https://apps.apple.com/us/app/scanvela-photos-to-pdf/id6835025776",
+  },
+  merchpic: {
+    id: "6809814397",
+    us: "https://apps.apple.com/us/app/merchpic-product-photo-editor/id6809814397",
+  },
+  coloralmanac: {
+    id: "6838607319",
+    us: "https://apps.apple.com/us/app/lucky-color-calendar/id6838607319",
+  },
   pixdim: {
     id: "6822711253",
     us: "https://apps.apple.com/us/app/pixdim-resize-compress/id6822711253",

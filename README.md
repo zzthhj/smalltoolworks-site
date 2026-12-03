@@ -147,8 +147,9 @@ pass over contrast in both themes.
 Products are grouped by task, without a fixed public app count. RentLog,
 LumaChoice, StillTap and CareerShot have product pages and direct links to their
 published GitHub policies. All listed apps use verified Apple listing IDs.
-ColorAlmanac has a product page and a hosted privacy policy and is marked
-coming soon, with no App Store listing yet. The catalogue excludes
+Lucky Color Calendar (ColorAlmanac in URLs and code) has a product page and a
+hosted privacy policy and, since 2 December 2026, a verified App Store listing
+(`/go/coloralmanac`). The catalogue excludes
 FileReady and the Beijing residency app as requested. Planned ad-supported photo utility and ID-photo variants are
 not presented as released apps; add their final names, policies and listings
 when ready.
@@ -371,4 +372,88 @@ a chosen time, then on-device work with the 72-hour trial and the three purchase
 options. `72 hours` is stated instead of `3 days` because that is the wording the
 owner uses; the code still records 72 hours from first launch. The dry method
 table and the separate visual-style section were dropped.
+
+## MerchPic, ScanVela, ColorAlmanac — available 2 December 2026
+
+Public Apple lookup (US storefront) returned all three listings, so the last
+Coming soon markers on the site were removed:
+
+| App | App ID | Store name (US) | Version | First released |
+|---|---|---|---|---|
+| MerchPic | 6809814397 | MerchPic: Product Photo Editor | 1.02 | 8 November 2026 |
+| ScanVela | 6835025776 | ScanVela: Photos to PDF | 1.0 | 1 December 2026 |
+| ColorAlmanac | 6838607319 | Lucky Color Calendar | 1.0 | 30 November 2026 |
+
+Site changes, applied by `../tools/flip_live_20261202.py`:
+
+- Home and catalogue cards: the Coming soon eyebrow was removed in all five
+  languages (25 cards), matching how every other live app is shown.
+- Product pages (16: the three apps in five languages plus pt-BR ScanVela): the
+  eyebrow now reads Available now / 现已上线 / 現已推出 / 配信中 / Ya disponible /
+  Já disponível, and a primary App Store button was added as the first action in
+  the hero row, linking to the country-aware `/go/<app>` route.
+- ColorAlmanac: the sentence saying the page was published ahead of release was
+  removed in all five languages.
+- `functions/go/store.js`: `merchpic` and `coloralmanac` were added and
+  `scanvela` now carries its US listing path. The China mainland lookup returns
+  no listing for any of the three, so visitors reported in mainland China are
+  sent to the US listing, like PixDim and PressPDFly; installation still depends
+  on the Apple Account region.
+- Sitemap `lastmod` for the sixteen product URLs is 2026-12-02. Home and
+  catalogue URLs carry no lastmod, as before.
+
+Nothing else on the pages was rewritten. Product copy already matched the
+listings: MerchPic describes the single-product or lifetime unlock with no
+subscription (the 23 October entry above saying "no in-app purchase" predates
+that model), ScanVela's free 200 DPI tier and Pro credit/lifetime unlock, and
+ColorAlmanac's 72-hour trial with monthly, yearly or one-time purchase.
+
+Naming note: the US store name of ColorAlmanac is **Lucky Color Calendar**; the
+site used the product name ColorAlmanac (幸运色历) until the rename below. The ASC
+record in `~/upasc/projects/ColorAlmanac/app.json` still says
+PREPARE_FOR_SUBMISSION and ScanVela's says MISSING_METADATA; both are stale.
+
+Validation: the 26 changed HTML files are tag-balanced; 1,089 internal links on
+those pages resolve; the sitemap parses as XML; `storeUrl` was checked for cn,
+us, de and tw.
+
+## ColorAlmanac renamed to its store name — 3 December 2026
+
+The visible app name on the site now matches the App Store listing in each site
+language. The URLs did not change: `/products/coloralmanac/`,
+`/privacy/coloralmanac/`, `/support/#coloralmanac`, `/go/coloralmanac`, the icon
+`assets/images/coloralmanac.png` and the `coloralmanac` key in
+`functions/go/store.js` are all unchanged, so the links in the App Store
+listing and in the app keep working.
+
+| Site language | App Store name used | Previously shown |
+|---|---|---|
+| en | Lucky Color Calendar | ColorAlmanac |
+| zh-cn | 幸运色日历 | 幸运色历 ColorAlmanac / 幸运色历 |
+| zh-tw | 幸運色日曆 | 幸運色曆 ColorAlmanac / 幸運色曆 |
+| ja | ラッキーカラーカレンダー | ColorAlmanac |
+| es | Colores de la suerte al día | ColorAlmanac |
+| pt-br (footers) | Calendário de Cores da Sorte | ColorAlmanac |
+
+Store names come from the public Apple lookup for App ID 6838607319 in the us,
+jp, tw, es and br storefronts. The zh-Hans name is not exposed by lookup because
+the China mainland storefront has no listing; 幸运色日历 is taken from the
+zh-Hans description in the ASC metadata export.
+
+Scope: every case-sensitive `ColorAlmanac` in text nodes, `alt`, `aria-label`,
+`title` and meta tags, across 180 pages (product, privacy, support, about, home,
+catalogue and footers). In Japanese, the space between the Latin name and a
+particle was dropped. Scripts: `../tools/rename_coloralmanac_20261203.py` and
+`../tools/rename_coloralmanac_fixups_20261203.py`.
+
+Pre-release wording removed at the same time, in all five languages:
+
+- Support page: "Until it is on the App Store, use this address …" and its
+  translations now simply give the support address.
+- Privacy policy: "This policy describes the app as prepared for release …"
+  now says it describes the released app. The policy date is 2026-12-03, and
+  the ten ColorAlmanac sitemap URLs carry that lastmod.
+
+Validation: 180 changed HTML pages are tag-balanced; 6,224 internal links on
+them resolve; no page still contains ColorAlmanac or a pre-release sentence.
 
