@@ -457,3 +457,43 @@ Pre-release wording removed at the same time, in all five languages:
 Validation: 180 changed HTML pages are tag-balanced; 6,224 internal links on
 them resolve; no page still contains ColorAlmanac or a pre-release sentence.
 
+
+## ClipMB — added 17 December 2026
+
+ClipMB is a video compressor for iPhone and iPad: choose a target size and let
+the app hit it. Added product and full privacy pages in all six site languages
+(`products/clipmb/`, `privacy/clipmb/`), the 256 px icon
+`assets/images/clipmb.png` (the 1024 px AppIcon resized), the home icon strip,
+a new Video section in the catalogue (`products/index.html#video`, five
+languages) with a matching category chip, the support section
+(`/support/#clipmb`, six languages) and a privacy-index entry.
+
+Facts come from the app source (`CompressionModels.swift`,
+`ExportEntitlementStore.swift`, `StoreManager.swift`,
+`VideoCompressionEngine.swift`, `ClipAnalytics.swift`) and the bundled policy
+(`ClipMBPrivacy.txt`, `ClipMBPrivacyZH.txt`). Compression runs on device.
+Presets cover 10, 16, 25 and 50 MB limits plus custom targets from 1 to
+2000 MB; H.264 or HEVC, MP4 or MOV, optional audio removal, a two-pass encoder,
+HDR to SDR conversion and an up-front resolution/size estimate. One single
+H.264 video with a target up to 50 MB is free; a one-time One Batch Pass
+unlocks the current batch (re-exportable until the tasks are removed or the app
+restarts) and Lifetime Pro unlocks batch compression, custom targets up to
+2000 MB, HEVC and unlimited exports. Limited Aptabase EU analytics use fixed
+event names; no video, file names, paths, compression settings or error text.
+Prices are not hard-coded.
+
+Marked Coming soon: there is no public App Store listing yet (ASC App ID
+6847898074 is recorded in the dashboard data), so the pages have no download
+button and there is no `/go/clipmb` route yet — add both at launch.
+
+Two pre-existing omissions were fixed while adding the entry: the home app
+grid was missing VoidmarkPDF and VoidPix cards (the earlier script skipped them
+after adding the icon-strip links), and the sitemap's ten localized VoidPix URLs
+carried the wrong `hreflang` alternates (the locale prefix repeated inside the
+alternate paths). The catalogue category nav also gained the missing Video and
+Field work chips.
+
+Validation: all 33 new or changed HTML pages are tag-balanced; internal links
+on them resolve (except the intentional `/go/*` Cloudflare
+Functions); the sitemap parses as XML with 216 URLs, and every ClipMB and
+VoidPix entry now has the complete six-language alternate set.
