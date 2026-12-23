@@ -497,3 +497,19 @@ Validation: all 33 new or changed HTML pages are tag-balanced; internal links
 on them resolve (except the intentional `/go/*` Cloudflare
 Functions); the sitemap parses as XML with 216 URLs, and every ClipMB and
 VoidPix entry now has the complete six-language alternate set.
+
+## InkPDFly — added 23 December 2026
+
+InkPDFly is a local PDF signing and form-filling app for iPhone and iPad. Added product and full privacy pages in all six site languages (`products/inkpdfly/`, `privacy/inkpdfly/`), the 256 px icon `assets/images/inkpdfly.png` (from `Design/InkPDFly-Logo.png`), the home icon strip and home card, a card in the catalogue's Documents section, the support section (`/support/#inkpdfly`, six languages) and a privacy-index entry. The home grid and privacy index now list 19 apps.
+
+Facts come from the app source at `/Users/zhangzhentao/InkPDFly`: `AppConfig.swift` (App Store ID 6849729114; products `com.chzh.InkPDFly.export.single` and `.pro.lifetime`), `EntitlementManager.swift`, `PDFExportEngine.swift`, `PDFDocumentSession.swift`, `StampCutoutProcessor.swift`, `DraftRecord.swift`, `TempCacheManager.swift`, `SignatureLibraryStore.swift`, `AnalyticsService.swift`, `PrivacyInfo.xcprivacy` and the acceptance record in `docs/验收记录.md`.
+
+- Drawing, stamp cutout, PDF reading and flattened export run on device; no account, no ads, no subscription. PDFs, signatures, stamps and photos are not uploaded.
+- The first single-document export is free, whatever its length. After that, one "single export" credit (consumable; covers a batch exported together) or a one-time Lifetime Pro unlocks exporting. Re-sharing or re-saving the same result costs nothing. Prices are shown in the app.
+- Marked Coming soon: the public Apple lookup returned no listing for App ID 6849729114 (us and cn, 2026-12-23). There is no `/go/inkpdfly` route yet — add the route in `functions/go/store.js` and the App Store button at launch, following the ClipMB pattern.
+- Localized marketing screenshots were supplied only for en-US and zh-Hans. Those five iPhone screenshots are resized to 720 px wide WebP (`assets/images/inkpdfly/en/`, `assets/images/inkpdfly/zh-Hans/`) and shown in a gallery on the English and Simplified Chinese product pages only; the other four languages have no gallery yet. The gallery needs the `.inkpdfly-gallery` rules appended to `assets/css/styles.css`, so those two pages load `styles.css?v=20261223-inkpdfly`.
+- Privacy copy follows the app: camera and the system photo picker are used only for signature/stamp cutout; drafts live in Application Support, are excluded from backups and do not store PDF passwords; Aptabase EU analytics use fixed event names without PDF content, file names, paths, typed text, dates or images.
+
+Scripts: `../build-inkpdfly-pages.py`, `../build-inkpdfly-index.py`. Validation: all 33 new or changed HTML files are tag-balanced; internal links on them resolve (except the intentional `/go/*` Cloudflare Functions); the sitemap parses as XML with 228 URLs and all twelve InkPDFly entries carry the six-language alternate set plus x-default.
+
+Note observed while checking, not introduced here: at a 390 px viewport the six-language bar and page content overflow horizontally on product pages, the same as on the existing ClipMB pages; not changed in this pass.

@@ -1910,3 +1910,11 @@ img.app-icon.app-icon--lg {
   .pixdim-gallery img { height: 240px; }
   .pixdim-ipad .pixdim-gallery img { height: 220px; }
 }
+
+/* InkPDFly product screenshots: compact three-column previews; full asset opens on click. */
+.inkpdfly-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.inkpdfly-gallery figure { margin: 0; }
+.inkpdfly-gallery a { display: block; border-radius: 16px; }
+.inkpdfly-gallery a:focus-visible { outline: 3px solid var(--color-accent, #2563eb); outline-offset: 4px; }
+.inkpdfly-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(20, 55, 52, .10); }
+@media (max-width: 640px) { .inkpdfly-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
