@@ -3,6 +3,7 @@
 // local store home, which is the Today tab.
 
 export const APPS = {
+  fileready: { id: "6774041514" },
   presspdfly: {
     id: "6819921721",
     us: "https://apps.apple.com/us/app/presspdfly-pdf-compressor/id6819921721",
